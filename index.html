@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Spot - Cafe | Momos, Coffee, Maggi, Burgers & Hangout in Argora Chowk, Ranchi</title>
+  <style>
+    :root{
+      --bg:#fbf7f2;
+      --surface:#ffffff;
+      --espresso:#1b120e;
+      --roast:#362015;
+      --amber:#d97706;
+      --amber-dark:#b45309;
+      --cream:#f5ece0;
+      --sage:#1f6f50;
+      --wa:#16a34a;
+      --ink:#1b120e;
+      --text:#46372f;
+      --muted:#78665b;
+      --line:#e8dccd;
+      --ease:cubic-bezier(0.22,1,0.36,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.58;
+      padding-bottom:78px;
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    button,input,select{font-family:inherit}
+    .container{max-width:1080px;margin:0 auto;padding:0 16px}
+
+    /* CENTERED CAFE HEADER */
+    .hdr{
+      position:sticky;top:0;z-index:120;
+      background:rgba(251,247,242,0.96);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .hdr-in{
+      display:grid;
+      grid-template-columns:40px 1fr 40px;
+      align-items:center;
+      min-height:66px;
+      gap:8px;
+    }
+    .hdr-spacer{width:40px;height:40px}
+    .center-brand{
+      text-align:center;
+      cursor:pointer;
+    }
+    .center-brand .est{
+      display:block;font-size:10px;font-weight:800;letter-spacing:1.8px;
+      text-transform:uppercase;color:var(--amber-dark);
+    }
+    .center-brand .title{
+      display:block;font-size:18px;font-weight:900;color:var(--ink);
+      letter-spacing:0.6px;line-height:1.15;
+    }
+    .center-brand .sub{
+      display:block;font-size:11px;color:var(--muted);font-weight:600;
+    }
+    .burger{
+      width:40px;height:40px;border-radius:10px;
+      border:1px solid var(--line);background:var(--surface);
+      color:var(--ink);font-size:18px;cursor:pointer;
+      display:grid;place-items:center;justify-self:end;
+    }
+
+    /* SLIDE DRAWER */
+    .backdrop{
+      position:fixed;inset:0;background:rgba(27,18,14,0.55);
+      opacity:0;pointer-events:none;z-index:200;transition:opacity 0.25s var(--ease);
+    }
+    .backdrop.open{opacity:1;pointer-events:auto}
+    .drawer{
+      position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);
+      background:var(--bg);z-index:210;padding:20px;
+      transform:translateX(100%);transition:transform 0.3s var(--ease);
+      display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .drawer.open{transform:translateX(0)}
+    .drawer-links{list-style:none;display:grid;gap:8px;margin-top:16px}
+    .drawer-links a{
+      display:block;padding:12px 14px;border-radius:12px;
+      background:var(--surface);border:1px solid var(--line);
+      color:var(--ink);font-weight:700;font-size:14px;
+    }
+
+    /* CENTERED CAFE HERO */
+    .hero{
+      background:
+        radial-gradient(circle at 50% 12%, rgba(217,119,6,0.22), transparent 52%),
+        linear-gradient(165deg,var(--espresso) 0%,var(--roast) 65%,#4d2d1b 100%);
+      color:#fff;
+      padding:34px 0 42px;
+      text-align:center;
+    }
+    .hero-eyebrow{
+      display:inline-block;
+      font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;
+      color:#fcd34d;background:rgba(255,255,255,0.08);
+      border:1px solid rgba(252,211,77,0.35);
+      padding:5px 12px;border-radius:999px;margin-bottom:12px;
+    }
+    .hero h1{
+      font-size:32px;font-weight:900;letter-spacing:0.6px;line-height:1.12;
+      margin-bottom:8px;
+    }
+    .hero-tagline{
+      font-size:15px;font-weight:700;color:#fed7aa;
+      max-width:640px;margin:0 auto 10px;
+    }
+    .hero p{
+      font-size:13px;color:#f3e8dc;
+      max-width:620px;margin:0 auto 18px;
+    }
+    .meta-strip{
+      display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+      margin-bottom:20px;
+    }
+    .m-chip{
+      background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);
+      color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;
+    }
+    .hero-btns{
+      display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      padding:12px 18px;border-radius:12px;font-size:14px;font-weight:800;
+      border:0;cursor:pointer;transition:transform 0.2s var(--ease),background 0.2s var(--ease);
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-amber{background:var(--amber);color:#fff}
+    .btn-amber:hover{background:var(--amber-dark)}
+    .btn-cream{background:var(--cream);color:var(--ink)}
+    .btn-wa{background:var(--wa);color:#fff}
+    .btn-outline{background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.28)}
+
+    /* QUICK ACTION BAR */
+    .quick-wrap{margin-top:-20px;position:relative;z-index:20}
+    .quick-box{
+      background:var(--surface);border:1px solid var(--line);border-radius:16px;
+      padding:12px;box-shadow:0 10px 24px rgba(27,18,14,0.08);
+      display:grid;grid-template-columns:1fr 1fr;gap:8px;
+    }
+    .q-btn{
+      display:flex;align-items:center;justify-content:center;gap:6px;
+      padding:11px 12px;border-radius:11px;font-size:13px;font-weight:800;
+      background:var(--cream);color:var(--roast);border:1px solid var(--line);
+    }
+    .q-btn.span2{grid-column:1 / -1;background:#fffbeb;color:var(--amber-dark);border-color:#fde68a}
+
+    /* MENU SECTION */
+    .sec{padding:24px 0 10px}
+    .sec-head-center{text-align:center;margin-bottom:14px}
+    .kicker{
+      display:inline-block;background:#fef3c7;color:var(--amber-dark);
+      font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;
+      padding:4px 11px;border-radius:999px;margin-bottom:6px;
+    }
+    .sec-h2{font-size:24px;font-weight:900;color:var(--ink);margin-bottom:4px}
+    .sec-p{font-size:13px;color:var(--muted);max-width:640px;margin:0 auto}
+
+    .cat-bar{
+      display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;
+      justify-content:flex-start;scrollbar-width:none;
+    }
+    .cat-bar::-webkit-scrollbar{display:none}
+    .cat-btn{
+      padding:8px 13px;border-radius:999px;border:1px solid var(--line);
+      background:var(--surface);color:var(--text);font-size:12px;font-weight:800;
+      white-space:nowrap;cursor:pointer;transition:all 0.2s var(--ease);
+    }
+    .cat-btn.active{
+      background:var(--espresso);border-color:var(--espresso);color:#fcd34d;
+    }
+
+    .menu-cat-group{margin-bottom:18px}
+    .menu-cat-group.hidden-group{display:none}
+    .cat-heading{
+      font-size:15px;font-weight:900;color:var(--roast);
+      padding:6px 12px;background:var(--cream);border-left:4px solid var(--amber);
+      border-radius:8px;margin-bottom:10px;
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .cat-heading span{font-size:11px;font-weight:700;color:var(--muted)}
+
+    .items-grid{display:grid;gap:8px}
+    .m-card{
+      background:var(--surface);border:1px solid var(--line);border-radius:12px;
+      padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+    }
+    .m-title{font-size:14px;font-weight:800;color:var(--ink)}
+    .m-note{font-size:11px;color:var(--muted);margin-top:2px}
+    .m-right{text-align:right;flex-shrink:0}
+    .m-price{display:block;font-size:14px;font-weight:900;color:var(--ink);margin-bottom:5px}
+    .add-pill{
+      padding:5px 10px;border-radius:7px;border:1px solid var(--amber);
+      background:#fffbeb;color:var(--amber-dark);font-size:11px;font-weight:800;cursor:pointer;
+    }
+
+    /* ORDER / TABLE BOOKING FORM */
+    .form-card{
+      background:var(--surface);border:2px solid var(--line);border-radius:18px;
+      padding:20px;box-shadow:0 10px 24px rgba(27,18,14,0.05);
+    }
+    .form-top{text-align:center;margin-bottom:14px}
+    .form-top h2{font-size:21px;font-weight:900;color:var(--ink)}
+    .form-top p{font-size:13px;color:var(--muted)}
+    .f-group{margin-bottom:12px}
+    .f-group label{display:block;font-size:12px;font-weight:800;color:var(--ink);margin-bottom:5px}
+    .f-group input,.f-group select{
+      width:100%;padding:12px;border-radius:10px;border:1px solid #d7c7b2;
+      background:var(--bg);color:var(--ink);font-size:14px;
+    }
+    .f-group input:focus,.f-group select:focus{outline:none;border-color:var(--amber);background:#fff}
+    .err-msg{
+      display:none;background:#fef2f2;border:1px solid #fca5a5;color:#b91c1c;
+      padding:9px 12px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:10px;
+    }
+    .err-msg.show{display:block}
+    .sub-btn{
+      width:100%;padding:13px;border-radius:11px;border:0;
+      background:var(--wa);color:#fff;font-size:15px;font-weight:800;cursor:pointer;
+    }
+
+    /* REVIEWS */
+    .rev-grid{display:grid;gap:10px}
+    .rev-card{
+      background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;
+    }
+    .rev-stars{color:var(--amber);font-size:13px;font-weight:900;margin-bottom:4px}
+    .rev-quote{font-size:13px;color:var(--ink);font-weight:600}
+
+    /* LOCATION & TIMINGS */
+    .loc-card{
+      background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;
+    }
+    .loc-addr{font-size:15px;font-weight:800;color:var(--ink);margin:4px 0 8px}
+    .hours-box{
+      background:var(--bg);border:1px solid var(--line);border-radius:12px;
+      padding:10px 12px;font-size:12px;margin-bottom:12px;
+    }
+    .hours-box div{display:flex;justify-content:space-between;padding:2px 0}
+    .loc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+    .map-frame{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:8px}
+    .map-frame iframe{width:100%;height:210px;border:0;display:block}
+
+    /* FOOTER */
+    .foot{
+      background:var(--espresso);color:#e8dccd;padding:26px 0;font-size:12px;
+      margin-top:20px;text-align:center;
+    }
+    .foot strong{color:#fcd34d;font-size:16px;display:block;margin-bottom:4px}
+
+    /* STICKY BOTTOM BAR */
+    .sticky-bar{
+      position:fixed;left:0;right:0;bottom:0;z-index:150;
+      background:var(--surface);border-top:1px solid var(--line);
+      box-shadow:0 -4px 16px rgba(27,18,14,0.08);
+      display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:6px;padding:8px 10px;
+    }
+    .sb-item{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      border-radius:10px;padding:7px 4px;font-size:12px;font-weight:800;
+    }
+    .sb-call{background:var(--cream);color:var(--roast)}
+    .sb-wa{background:#f0fdf4;color:#15803d}
+    .sb-order{background:var(--amber);color:#fff}
+
+    @media(min-width:768px){
+      .hero h1{font-size:38px}
+      .items-grid{grid-template-columns:1fr 1fr}
+      .rev-grid{grid-template-columns:repeat(3,1fr)}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CENTERED TOP CAFE HEADER -->
+  <header class="hdr">
+    <div class="container hdr-in">
+      <div class="hdr-spacer" aria-hidden="true"></div>
+      <div class="center-brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <span class="est">&#9749; ARGORA CHOWK &middot; RANCHI</span>
+        <span class="title">THE SPOT - CAFE</span>
+        <span class="sub">4.4 &#9733; (418) &middot; &#8377;200&ndash;400</span>
+      </div>
+      <button aria-label="Open menu" class="burger" onclick="toggleDrawer(true)" type="button">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- SLIDE DRAWER -->
+  <div class="backdrop" id="drawerBg" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawerPanel">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);">
+        <strong style="color:var(--ink);">The Spot - Cafe</strong>
+        <button onclick="toggleDrawer(false)" style="width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;" type="button">&#10005;</button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="#menu" onclick="toggleDrawer(false)">Full Cafe Menu</a></li>
+        <li><a href="#order-form" onclick="toggleDrawer(false)">Pre-Order / Table Request</a></li>
+        <li><a href="#reviews" onclick="toggleDrawer(false)">Customer Reviews (4.4 &#9733;)</a></li>
+        <li><a href="#location" onclick="toggleDrawer(false)">Argora Chowk Location &amp; Hours</a></li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:8px;">
+      <a class="btn btn-cream" href="tel:06204822589">Call: 062048 22589</a>
+      <a class="btn btn-wa" href="https://wa.me/916204822589">WhatsApp Order</a>
+    </div>
+  </aside>
+
+  <!-- CENTERED CAFE HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">Relaxed Hangout Cafe &middot; Cozy Seating</div>
+      <h1>THE SPOT - CAFE</h1>
+      <div class="hero-tagline">Momos, Coffee, Maggi &amp; Thukpa, Noodles, Sandwiches, Burgers &amp; Shakes</div>
+      <p>Budget-friendly hangout spot near Argora Chowk, Ranchi with warm lights, comfortable seating, and quick bites for friends, students, and families.</p>
+
+      <div class="meta-strip">
+        <span class="m-chip">4.4 &#9733; (418 Reviews)</span>
+        <span class="m-chip">&#8377;200&ndash;400 per person</span>
+        <span class="m-chip">Open Daily till 11 PM</span>
+      </div>
+
+      <div class="hero-btns">
+        <a class="btn btn-amber" href="#menu">Explore Full Menu</a>
+        <a class="btn btn-outline" href="#order-form">Pre-Order on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK ACTION STRIP -->
+  <div class="quick-wrap">
+    <div class="container">
+      <div class="quick-box">
+        <a class="q-btn" href="tel:06204822589">&#9742; Call: 062048 22589</a>
+        <a class="q-btn" href="https://wa.me/916204822589">&#128172; WhatsApp Desk</a>
+        <a class="q-btn span2" href="#location">&#128205; Mohan Marketing Complex, Ashok Nagar Rd, Near Argora Chowk, Ranchi</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLETE FILTERABLE MENU -->
+  <section class="sec" id="menu">
+    <div class="container">
+      <div class="sec-head-center">
+        <span class="kicker">Complete Menu</span>
+        <h2 class="sec-h2">The Spot - Cafe Menu</h2>
+        <p class="sec-p">Filter by category or tap &ldquo;+ Add&rdquo; on any item to build your WhatsApp pre-order.</p>
+      </div>
+
+      <div class="cat-bar" role="tablist">
+        <button class="cat-btn active" onclick="filterCat('all',this)" type="button">All Categories</button>
+        <button class="cat-btn" onclick="filterCat('momos',this)" type="button">Momos</button>
+        <button class="cat-btn" onclick="filterCat('sandwich-burger',this)" type="button">Sandwich &amp; Burgers</button>
+        <button class="cat-btn" onclick="filterCat('bites-eggs',this)" type="button">Quick Bites &amp; Eggs</button>
+        <button class="cat-btn" onclick="filterCat('sides-wraps',this)" type="button">Sides, Indian &amp; Wraps</button>
+        <button class="cat-btn" onclick="filterCat('maggi-noodles',this)" type="button">Maggi, Thukpa, Noodles &amp; Rice</button>
+        <button class="cat-btn" onclick="filterCat('pasta-pancakes',this)" type="button">Pasta &amp; Pancakes</button>
+        <button class="cat-btn" onclick="filterCat('drinks',this)" type="button">Cold &amp; Hot Drinks</button>
+      </div>
+
+      <!-- 1. MOMOS -->
+      <div class="menu-cat-group" data-cat="momos">
+        <div class="cat-heading">Momos <span>Steamed &middot; Fried &middot; Pan Fried &middot; Spot Specials</span></div>
+        <div class="items-grid">
+          <div class="m-card">
+            <div><div class="m-title">Veggie Momos</div><div class="m-note">Steam &#8377;100 &middot; Fried &#8377;110 &middot; Pan Fried &#8377;130</div></div>
+            <div class="m-right"><span class="m-price">&#8377;100</span><button class="add-pill" onclick="addDish('Veggie Momos (&#8377;100)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Veg Cheese Momos</div><div class="m-note">Steam &#8377;115 &middot; Fried &#8377;120 &middot; Pan Fried &#8377;140</div></div>
+            <div class="m-right"><span class="m-price">&#8377;115</span><button class="add-pill" onclick="addDish('Veg Cheese Momos (&#8377;115)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Corn Cheese Momos</div><div class="m-note">Steam &#8377;120 &middot; Fried &#8377;125 &middot; Pan Fried &#8377;145</div></div>
+            <div class="m-right"><span class="m-price">&#8377;120</span><button class="add-pill" onclick="addDish('Corn Cheese Momos (&#8377;120)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Paneer Momos</div><div class="m-note">Steam &#8377;115 &middot; Fried &#8377;120 &middot; Pan Fried &#8377;140</div></div>
+            <div class="m-right"><span class="m-price">&#8377;115</span><button class="add-pill" onclick="addDish('Paneer Momos (&#8377;115)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Momos</div><div class="m-note">Steam &#8377;115 &middot; Fried &#8377;120 &middot; Pan Fried &#8377;140</div></div>
+            <div class="m-right"><span class="m-price">&#8377;115</span><button class="add-pill" onclick="addDish('Chicken Momos (&#8377;115)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Cheese Momos</div><div class="m-note">Steam &#8377;125 &middot; Fried &#8377;130 &middot; Pan Fried &#8377;150</div></div>
+            <div class="m-right"><span class="m-price">&#8377;125</span><button class="add-pill" onclick="addDish('Chicken Cheese Momos (&#8377;125)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Veg Momo Chilli</div><div class="m-note">Spot Special</div></div>
+            <div class="m-right"><span class="m-price">&#8377;150</span><button class="add-pill" onclick="addDish('Veg Momo Chilli (&#8377;150)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Momo Chilli</div><div class="m-note">Spot Special</div></div>
+            <div class="m-right"><span class="m-price">&#8377;155</span><button class="add-pill" onclick="addDish('Chicken Momo Chilli (&#8377;155)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chilli Dip Veg Momo</div><div class="m-note">Spot Special</div></div>
+            <div class="m-right"><span class="m-price">&#8377;160</span><button class="add-pill" onclick="addDish('Chilli Dip Veg Momo (&#8377;160)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chilli Dip Chicken Momo</div><div class="m-note">Spot Special</div></div>
+            <div class="m-right"><span class="m-price">&#8377;170</span><button class="add-pill" onclick="addDish('Chilli Dip Chicken Momo (&#8377;170)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Afghani Malai Veg Momo</div><div class="m-note">Creamy Spot Special</div></div>
+            <div class="m-right"><span class="m-price">&#8377;160</span><button class="add-pill" onclick="addDish('Afghani Malai Veg Momo (&#8377;160)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Afghani Malai Chicken Momo</div><div class="m-note">Creamy Spot Special</div></div>
+            <div class="m-right"><span class="m-price">&#8377;170</span><button class="add-pill" onclick="addDish('Afghani Malai Chicken Momo (&#8377;170)')">+ Add</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. SANDWICH AND BURGERS -->
+      <div class="menu-cat-group" data-cat="sandwich-burger">
+        <div class="cat-heading">Sandwich and Burgers <span>Add Cheese &#8377;25</span></div>
+        <div class="items-grid">
+          <div class="m-card">
+            <div><div class="m-title">Veg Coleslaw Sandwich</div><div class="m-note">Creamy veg sandwich</div></div>
+            <div class="m-right"><span class="m-price">&#8377;85</span><button class="add-pill" onclick="addDish('Veg Coleslaw Sandwich (&#8377;85)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Grilled Veg Sandwich</div><div class="m-note">Toasted &amp; seasoned</div></div>
+            <div class="m-right"><span class="m-price">&#8377;95</span><button class="add-pill" onclick="addDish('Grilled Veg Sandwich (&#8377;95)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Grilled Paneer Sandwich</div><div class="m-note">Spiced paneer filling</div></div>
+            <div class="m-right"><span class="m-price">&#8377;115</span><button class="add-pill" onclick="addDish('Grilled Paneer Sandwich (&#8377;115)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Grilled Chicken Sandwich</div><div class="m-note">Savory chicken grill</div></div>
+            <div class="m-right"><span class="m-price">&#8377;120</span><button class="add-pill" onclick="addDish('Grilled Chicken Sandwich (&#8377;120)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Tandoori Veg Sandwich</div><div class="m-note">Tandoori spiced filling</div></div>
+            <div class="m-right"><span class="m-price">&#8377;110</span><button class="add-pill" onclick="addDish('Tandoori Veg Sandwich (&#8377;110)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Tandoori Chicken Sandwich</div><div class="m-note">Smoky tandoori chicken</div></div>
+            <div class="m-right"><span class="m-price">&#8377;130</span><button class="add-pill" onclick="addDish('Tandoori Chicken Sandwich (&#8377;130)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Corn Cheese Sandwich</div><div class="m-note">Sweet corn &amp; cheese</div></div>
+            <div class="m-right"><span class="m-price">&#8377;100</span><button class="add-pill" onclick="addDish('Corn Cheese Sandwich (&#8377;100)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Crispy Veg Burger</div><div class="m-note">Crispy patty &amp; sauces</div></div>
+            <div class="m-right"><span class="m-price">&#8377;80</span><button class="add-pill" onclick="addDish('Crispy Veg Burger (&#8377;80)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Burger</div><div class="m-note">Classic cafe burger</div></div>
+            <div class="m-right"><span class="m-price">&#8377;105</span><button class="add-pill" onclick="addDish('Chicken Burger (&#8377;105)')">+ Add</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. QUICK BITES & EGGS TO ORDER -->
+      <div class="menu-cat-group" data-cat="bites-eggs">
+        <div class="cat-heading">Quick Bites &amp; Eggs to Order <span>Add Bread Toast &#8377;20</span></div>
+        <div class="items-grid">
+          <div class="m-card">
+            <div><div class="m-title">French Fries</div><div class="m-note">Golden salted fries</div></div>
+            <div class="m-right"><span class="m-price">&#8377;90</span><button class="add-pill" onclick="addDish('French Fries (&#8377;90)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Peri Peri Fries</div><div class="m-note">Spicy masala fries</div></div>
+            <div class="m-right"><span class="m-price">&#8377;100</span><button class="add-pill" onclick="addDish('Peri Peri Fries (&#8377;100)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Pizza Pockets</div><div class="m-note">Crispy stuffed pockets</div></div>
+            <div class="m-right"><span class="m-price">&#8377;90</span><button class="add-pill" onclick="addDish('Pizza Pockets (&#8377;90)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Cheese Jalapeno Poppers</div><div class="m-note">Cheesy &amp; mildly spicy</div></div>
+            <div class="m-right"><span class="m-price">&#8377;90</span><button class="add-pill" onclick="addDish('Cheese Jalapeno Poppers (&#8377;90)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Potato Cheese Shots</div><div class="m-note">Crunchy bite-size shots</div></div>
+            <div class="m-right"><span class="m-price">&#8377;90</span><button class="add-pill" onclick="addDish('Potato Cheese Shots (&#8377;90)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Nuggets</div><div class="m-note">Crispy golden nuggets</div></div>
+            <div class="m-right"><span class="m-price">&#8377;160</span><button class="add-pill" onclick="addDish('Chicken Nuggets (&#8377;160)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Popcorn</div><div class="m-note">Bite-size spiced chicken</div></div>
+            <div class="m-right"><span class="m-price">&#8377;165</span><button class="add-pill" onclick="addDish('Chicken Popcorn (&#8377;165)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Boiled Eggs (2 Eggs)</div><div class="m-note">Eggs to order</div></div>
+            <div class="m-right"><span class="m-price">&#8377;40</span><button class="add-pill" onclick="addDish('Boiled Eggs 2 Eggs (&#8377;40)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Egg Bhurji (2 Eggs)</div><div class="m-note">Masala scrambled eggs</div></div>
+            <div class="m-right"><span class="m-price">&#8377;70</span><button class="add-pill" onclick="addDish('Egg Bhurji 2 Eggs (&#8377;70)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Sunny Side Up (1 Egg)</div><div class="m-note">Freshly pan-fried</div></div>
+            <div class="m-right"><span class="m-price">&#8377;35</span><button class="add-pill" onclick="addDish('Sunny Side Up 1 Egg (&#8377;35)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Plain Omelette (1 Egg)</div><div class="m-note">Soft &amp; light</div></div>
+            <div class="m-right"><span class="m-price">&#8377;45</span><button class="add-pill" onclick="addDish('Plain Omelette 1 Egg (&#8377;45)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Masala Omelette (2 Eggs)</div><div class="m-note">Onion, tomato, green chilli &amp; herbs</div></div>
+            <div class="m-right"><span class="m-price">&#8377;75</span><button class="add-pill" onclick="addDish('Masala Omelette 2 Eggs (&#8377;75)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Cheese Omelette (2 Eggs)</div><div class="m-note">Melted cheese omelette</div></div>
+            <div class="m-right"><span class="m-price">&#8377;90</span><button class="add-pill" onclick="addDish('Cheese Omelette 2 Eggs (&#8377;90)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Omelette (2 Eggs)</div><div class="m-note">Protein-rich omelette</div></div>
+            <div class="m-right"><span class="m-price">&#8377;105</span><button class="add-pill" onclick="addDish('Chicken Omelette 2 Eggs (&#8377;105)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Cheese Omelette (2 Eggs)</div><div class="m-note">Chicken &amp; cheese loaded</div></div>
+            <div class="m-right"><span class="m-price">&#8377;120</span><button class="add-pill" onclick="addDish('Chicken Cheese Omelette 2 Eggs (&#8377;120)')">+ Add</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. SIDES, INDIAN SPECIALS & WRAPS -->
+      <div class="menu-cat-group" data-cat="sides-wraps">
+        <div class="cat-heading">Sides, Indian Specials &amp; Wraps <span>Add Cheese to Wrap &#8377;20</span></div>
+        <div class="items-grid">
+          <div class="m-card">
+            <div><div class="m-title">Veg Chilli</div><div class="m-note">Sides &amp; Bites</div></div>
+            <div class="m-right"><span class="m-price">&#8377;140</span><button class="add-pill" onclick="addDish('Veg Chilli (&#8377;140)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Veg Manchurian</div><div class="m-note">Sides &amp; Bites</div></div>
+            <div class="m-right"><span class="m-price">&#8377;160</span><button class="add-pill" onclick="addDish('Veg Manchurian (&#8377;160)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Paneer Chilli</div><div class="m-note">Sides &amp; Bites</div></div>
+            <div class="m-right"><span class="m-price">&#8377;180</span><button class="add-pill" onclick="addDish('Paneer Chilli (&#8377;180)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Babycorn Chilli</div><div class="m-note">Sides &amp; Bites</div></div>
+            <div class="m-right"><span class="m-price">&#8377;160</span><button class="add-pill" onclick="addDish('Babycorn Chilli (&#8377;160)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Mushroom Chilli</div><div class="m-note">Sides &amp; Bites</div></div>
+            <div class="m-right"><span class="m-price">&#8377;170</span><button class="add-pill" onclick="addDish('Mushroom Chilli (&#8377;170)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Chilli</div><div class="m-note">Sides &amp; Bites</div></div>
+            <div class="m-right"><span class="m-price">&#8377;180</span><button class="add-pill" onclick="addDish('Chicken Chilli (&#8377;180)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Peri Peri Grilled Chicken</div><div class="m-note">Sides &amp; Bites</div></div>
+            <div class="m-right"><span class="m-price">&#8377;250</span><button class="add-pill" onclick="addDish('Peri Peri Grilled Chicken (&#8377;250)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Lemon Garlic Grilled Chicken</div><div class="m-note">Sides &amp; Bites</div></div>
+            <div class="m-right"><span class="m-price">&#8377;250</span><button class="add-pill" onclick="addDish('Lemon Garlic Grilled Chicken (&#8377;250)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Pav Bhaji</div><div class="m-note">Indian Special</div></div>
+            <div class="m-right"><span class="m-price">&#8377;90</span><button class="add-pill" onclick="addDish('Pav Bhaji (&#8377;90)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Aloo Paratha</div><div class="m-note">Indian Special</div></div>
+            <div class="m-right"><span class="m-price">&#8377;50</span><button class="add-pill" onclick="addDish('Aloo Paratha (&#8377;50)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Pyaaz Paratha</div><div class="m-note">Indian Special</div></div>
+            <div class="m-right"><span class="m-price">&#8377;50</span><button class="add-pill" onclick="addDish('Pyaaz Paratha (&#8377;50)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Veg Wrap</div><div class="m-note">Rolled fresh</div></div>
+            <div class="m-right"><span class="m-price">&#8377;100</span><button class="add-pill" onclick="addDish('Veg Wrap (&#8377;100)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Paneer Wrap</div><div class="m-note">Spiced paneer roll</div></div>
+            <div class="m-right"><span class="m-price">&#8377;120</span><button class="add-pill" onclick="addDish('Paneer Wrap (&#8377;120)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Wrap</div><div class="m-note">Flavorful chicken roll</div></div>
+            <div class="m-right"><span class="m-price">&#8377;130</span><button class="add-pill" onclick="addDish('Chicken Wrap (&#8377;130)')">+ Add</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. MAGGI, THUKPA, NOODLES, FRIED RICE & RICE BOWLS -->
+      <div class="menu-cat-group" data-cat="maggi-noodles">
+        <div class="cat-heading">Maggi, Thukpa, Noodles, Fried Rice &amp; Rice Bowls <span>Hot Bowls</span></div>
+        <div class="items-grid">
+          <div class="m-card">
+            <div><div class="m-title">Regular Maggi</div><div class="m-note">Classic hot bowl</div></div>
+            <div class="m-right"><span class="m-price">&#8377;60</span><button class="add-pill" onclick="addDish('Regular Maggi (&#8377;60)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Veggie Maggi</div><div class="m-note">Loaded with veggies</div></div>
+            <div class="m-right"><span class="m-price">&#8377;70</span><button class="add-pill" onclick="addDish('Veggie Maggi (&#8377;70)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Masala Maggi</div><div class="m-note">Extra masala tadka</div></div>
+            <div class="m-right"><span class="m-price">&#8377;80</span><button class="add-pill" onclick="addDish('Masala Maggi (&#8377;80)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Cheese Maggi</div><div class="m-note">Creamy cheese Maggi</div></div>
+            <div class="m-right"><span class="m-price">&#8377;100</span><button class="add-pill" onclick="addDish('Cheese Maggi (&#8377;100)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Maggi</div><div class="m-note">Savory chicken Maggi</div></div>
+            <div class="m-right"><span class="m-price">&#8377;110</span><button class="add-pill" onclick="addDish('Chicken Maggi (&#8377;110)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Cheese Maggi</div><div class="m-note">Chicken + cheese bowl</div></div>
+            <div class="m-right"><span class="m-price">&#8377;120</span><button class="add-pill" onclick="addDish('Chicken Cheese Maggi (&#8377;120)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Veg Alfredo Maggi</div><div class="m-note">White sauce style Maggi</div></div>
+            <div class="m-right"><span class="m-price">&#8377;155</span><button class="add-pill" onclick="addDish('Veg Alfredo Maggi (&#8377;155)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Alfredo Maggi</div><div class="m-note">Creamy chicken Maggi</div></div>
+            <div class="m-right"><span class="m-price">&#8377;175</span><button class="add-pill" onclick="addDish('Chicken Alfredo Maggi (&#8377;175)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Veg Thukpa</div><div class="m-note">Warm noodle soup</div></div>
+            <div class="m-right"><span class="m-price">&#8377;140</span><button class="add-pill" onclick="addDish('Veg Thukpa (&#8377;140)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Thukpa</div><div class="m-note">Hearty chicken noodle soup</div></div>
+            <div class="m-right"><span class="m-price">&#8377;165</span><button class="add-pill" onclick="addDish('Chicken Thukpa (&#8377;165)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Veg Mothup</div><div class="m-note">Special soup bowl</div></div>
+            <div class="m-right"><span class="m-price">&#8377;160</span><button class="add-pill" onclick="addDish('Veg Mothup (&#8377;160)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Mothup</div><div class="m-note">Chicken soup special</div></div>
+            <div class="m-right"><span class="m-price">&#8377;180</span><button class="add-pill" onclick="addDish('Chicken Mothup (&#8377;180)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Veg Noodles</div><div class="m-note">Wok-tossed veg noodles</div></div>
+            <div class="m-right"><span class="m-price">&#8377;100</span><button class="add-pill" onclick="addDish('Veg Noodles (&#8377;100)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Egg Noodles</div><div class="m-note">Wok-tossed egg noodles</div></div>
+            <div class="m-right"><span class="m-price">&#8377;120</span><button class="add-pill" onclick="addDish('Egg Noodles (&#8377;120)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Noodles</div><div class="m-note">Wok-tossed chicken noodles</div></div>
+            <div class="m-right"><span class="m-price">&#8377;140</span><button class="add-pill" onclick="addDish('Chicken Noodles (&#8377;140)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Egg Noodles</div><div class="m-note">Popular takeaway &amp; dine-in</div></div>
+            <div class="m-right"><span class="m-price">&#8377;160</span><button class="add-pill" onclick="addDish('Chicken Egg Noodles (&#8377;160)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Veg Fried Rice</div><div class="m-note">Fragrant stir-fried rice</div></div>
+            <div class="m-right"><span class="m-price">&#8377;105</span><button class="add-pill" onclick="addDish('Veg Fried Rice (&#8377;105)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Egg Fried Rice</div><div class="m-note">Classic egg fried rice</div></div>
+            <div class="m-right"><span class="m-price">&#8377;125</span><button class="add-pill" onclick="addDish('Egg Fried Rice (&#8377;125)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Fried Rice</div><div class="m-note">Flavorful chicken rice</div></div>
+            <div class="m-right"><span class="m-price">&#8377;145</span><button class="add-pill" onclick="addDish('Chicken Fried Rice (&#8377;145)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Egg Fried Rice</div><div class="m-note">Chicken &amp; egg fried rice</div></div>
+            <div class="m-right"><span class="m-price">&#8377;165</span><button class="add-pill" onclick="addDish('Chicken Egg Fried Rice (&#8377;165)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Veg Rice Bowl</div><div class="m-note">Rice Bowl</div></div>
+            <div class="m-right"><span class="m-price">&#8377;140</span><button class="add-pill" onclick="addDish('Veg Rice Bowl (&#8377;140)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Paneer Rice Bowl</div><div class="m-note">Rice Bowl</div></div>
+            <div class="m-right"><span class="m-price">&#8377;160</span><button class="add-pill" onclick="addDish('Paneer Rice Bowl (&#8377;160)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chicken Rice Bowl</div><div class="m-note">Rice Bowl</div></div>
+            <div class="m-right"><span class="m-price">&#8377;180</span><button class="add-pill" onclick="addDish('Chicken Rice Bowl (&#8377;180)')">+ Add</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. PASTA & PANCAKES -->
+      <div class="menu-cat-group" data-cat="pasta-pancakes">
+        <div class="cat-heading">Pasta &amp; Pancakes <span>Creamy &amp; Sweet</span></div>
+        <div class="items-grid">
+          <div class="m-card">
+            <div><div class="m-title">White Sauce Veg Pasta</div><div class="m-note">Creamy alfredo style</div></div>
+            <div class="m-right"><span class="m-price">&#8377;155</span><button class="add-pill" onclick="addDish('White Sauce Veg Pasta (&#8377;155)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">White Sauce Chicken Pasta</div><div class="m-note">Creamy chicken pasta</div></div>
+            <div class="m-right"><span class="m-price">&#8377;185</span><button class="add-pill" onclick="addDish('White Sauce Chicken Pasta (&#8377;185)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Red Sauce Veg Pasta</div><div class="m-note">Tangy tomato herb sauce</div></div>
+            <div class="m-right"><span class="m-price">&#8377;155</span><button class="add-pill" onclick="addDish('Red Sauce Veg Pasta (&#8377;155)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Red Sauce Chicken Pasta</div><div class="m-note">Tangy chicken pasta</div></div>
+            <div class="m-right"><span class="m-price">&#8377;185</span><button class="add-pill" onclick="addDish('Red Sauce Chicken Pasta (&#8377;185)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Desi Style Veg Pasta</div><div class="m-note">Spiced Indian-style pasta</div></div>
+            <div class="m-right"><span class="m-price">&#8377;125</span><button class="add-pill" onclick="addDish('Desi Style Veg Pasta (&#8377;125)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Desi Style Chicken Pasta</div><div class="m-note">Spiced chicken pasta</div></div>
+            <div class="m-right"><span class="m-price">&#8377;145</span><button class="add-pill" onclick="addDish('Desi Style Chicken Pasta (&#8377;145)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Mix Sauce Veg Pasta</div><div class="m-note">Pink creamy &amp; tangy sauce</div></div>
+            <div class="m-right"><span class="m-price">&#8377;165</span><button class="add-pill" onclick="addDish('Mix Sauce Veg Pasta (&#8377;165)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Mix Sauce Chicken Pasta</div><div class="m-note">Pink sauce chicken pasta</div></div>
+            <div class="m-right"><span class="m-price">&#8377;195</span><button class="add-pill" onclick="addDish('Mix Sauce Chicken Pasta (&#8377;195)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Pancake with Honey</div><div class="m-note">Fluffy golden pancakes</div></div>
+            <div class="m-right"><span class="m-price">&#8377;120</span><button class="add-pill" onclick="addDish('Pancake with Honey (&#8377;120)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Pancake with Chocolate Sauce</div><div class="m-note">Rich chocolate drizzle</div></div>
+            <div class="m-right"><span class="m-price">&#8377;135</span><button class="add-pill" onclick="addDish('Pancake with Chocolate Sauce (&#8377;135)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Pancake with Ice Cream</div><div class="m-note">Warm pancake &amp; chilled scoop</div></div>
+            <div class="m-right"><span class="m-price">&#8377;150</span><button class="add-pill" onclick="addDish('Pancake with Ice Cream (&#8377;150)')">+ Add</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. SOMETHING COLD TO DRINK & SOMETHING HOT TO DRINK -->
+      <div class="menu-cat-group" data-cat="drinks">
+        <div class="cat-heading">Cold &amp; Hot Drinks <span>Shakes, Mojitos, Coffee, Chai &amp; Water</span></div>
+        <div class="items-grid">
+          <div class="m-card">
+            <div><div class="m-title">Cold Coffee / With Ice Cream</div><div class="m-note">Chilled cafe classic</div></div>
+            <div class="m-right"><span class="m-price">&#8377;145 / &#8377;165</span><button class="add-pill" onclick="addDish('Cold Coffee (&#8377;145/&#8377;165)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Hazelnut Cold Coffee / With Ice Cream</div><div class="m-note">Nutty chilled coffee</div></div>
+            <div class="m-right"><span class="m-price">&#8377;155 / &#8377;175</span><button class="add-pill" onclick="addDish('Hazelnut Cold Coffee (&#8377;155/&#8377;175)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Vanilla Shake</div><div class="m-note">Thick creamy shake</div></div>
+            <div class="m-right"><span class="m-price">&#8377;100</span><button class="add-pill" onclick="addDish('Vanilla Shake (&#8377;100)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Strawberry Shake</div><div class="m-note">Fruity chilled shake</div></div>
+            <div class="m-right"><span class="m-price">&#8377;100</span><button class="add-pill" onclick="addDish('Strawberry Shake (&#8377;100)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chocolate Shake</div><div class="m-note">Rich cocoa shake</div></div>
+            <div class="m-right"><span class="m-price">&#8377;100</span><button class="add-pill" onclick="addDish('Chocolate Shake (&#8377;100)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Mango Shake</div><div class="m-note">Sweet mango shake</div></div>
+            <div class="m-right"><span class="m-price">&#8377;100</span><button class="add-pill" onclick="addDish('Mango Shake (&#8377;100)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Hazelnut Shake</div><div class="m-note">Roasted hazelnut blend</div></div>
+            <div class="m-right"><span class="m-price">&#8377;115</span><button class="add-pill" onclick="addDish('Hazelnut Shake (&#8377;115)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Oreo Shake</div><div class="m-note">Cookie crunch shake</div></div>
+            <div class="m-right"><span class="m-price">&#8377;150</span><button class="add-pill" onclick="addDish('Oreo Shake (&#8377;150)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">KitKat Shake</div><div class="m-note">Crispy wafer chocolate shake</div></div>
+            <div class="m-right"><span class="m-price">&#8377;150</span><button class="add-pill" onclick="addDish('KitKat Shake (&#8377;150)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Masala Soda</div><div class="m-note">Refreshing fizzy cooler</div></div>
+            <div class="m-right"><span class="m-price">&#8377;55</span><button class="add-pill" onclick="addDish('Masala Soda (&#8377;55)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Shikanji</div><div class="m-note">Spiced lemon cooler</div></div>
+            <div class="m-right"><span class="m-price">&#8377;65</span><button class="add-pill" onclick="addDish('Shikanji (&#8377;65)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Nimbu Pani</div><div class="m-note">Classic fresh lime</div></div>
+            <div class="m-right"><span class="m-price">&#8377;50</span><button class="add-pill" onclick="addDish('Nimbu Pani (&#8377;50)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Mint Mojito</div><div class="m-note">Cool mint &amp; lime</div></div>
+            <div class="m-right"><span class="m-price">&#8377;100</span><button class="add-pill" onclick="addDish('Mint Mojito (&#8377;100)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Chilli Guava Mojito</div><div class="m-note">Chatpata guava cooler</div></div>
+            <div class="m-right"><span class="m-price">&#8377;115</span><button class="add-pill" onclick="addDish('Chilli Guava Mojito (&#8377;115)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Lemon Iced Tea</div><div class="m-note">Chilled citrus tea</div></div>
+            <div class="m-right"><span class="m-price">&#8377;125</span><button class="add-pill" onclick="addDish('Lemon Iced Tea (&#8377;125)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Watermelon Iced Tea</div><div class="m-note">Refreshing iced tea</div></div>
+            <div class="m-right"><span class="m-price">&#8377;135</span><button class="add-pill" onclick="addDish('Watermelon Iced Tea (&#8377;135)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Cold Drink</div><div class="m-note">Chilled beverage</div></div>
+            <div class="m-right"><span class="m-price">&#8377;30</span><button class="add-pill" onclick="addDish('Cold Drink (&#8377;30)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Masala Cold Drink</div><div class="m-note">Spiced cold drink</div></div>
+            <div class="m-right"><span class="m-price">&#8377;60</span><button class="add-pill" onclick="addDish('Masala Cold Drink (&#8377;60)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Cappuccino &mdash; The Regular One</div><div class="m-note">Hot Coffee</div></div>
+            <div class="m-right"><span class="m-price">&#8377;85</span><button class="add-pill" onclick="addDish('Cappuccino (&#8377;85)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Latte &mdash; The Milky One</div><div class="m-note">Hot Coffee</div></div>
+            <div class="m-right"><span class="m-price">&#8377;90</span><button class="add-pill" onclick="addDish('Latte (&#8377;90)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Mocha &mdash; The Chocolaty One</div><div class="m-note">Hot Coffee</div></div>
+            <div class="m-right"><span class="m-price">&#8377;105</span><button class="add-pill" onclick="addDish('Mocha (&#8377;105)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Americano &mdash; Black Coffee</div><div class="m-note">Hot Coffee</div></div>
+            <div class="m-right"><span class="m-price">&#8377;75</span><button class="add-pill" onclick="addDish('Americano (&#8377;75)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Hot Chocolate</div><div class="m-note">Rich warm cocoa</div></div>
+            <div class="m-right"><span class="m-price">&#8377;110</span><button class="add-pill" onclick="addDish('Hot Chocolate (&#8377;110)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Hazelnut Cappuccino</div><div class="m-note">Hot Coffee</div></div>
+            <div class="m-right"><span class="m-price">&#8377;100</span><button class="add-pill" onclick="addDish('Hazelnut Cappuccino (&#8377;100)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Elaichi Chai</div><div class="m-note">Hot Chai</div></div>
+            <div class="m-right"><span class="m-price">&#8377;30</span><button class="add-pill" onclick="addDish('Elaichi Chai (&#8377;30)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Adrak Chai</div><div class="m-note">Hot Chai</div></div>
+            <div class="m-right"><span class="m-price">&#8377;30</span><button class="add-pill" onclick="addDish('Adrak Chai (&#8377;30)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Adrak Elaichi Chai</div><div class="m-note">Hot Chai</div></div>
+            <div class="m-right"><span class="m-price">&#8377;35</span><button class="add-pill" onclick="addDish('Adrak Elaichi Chai (&#8377;35)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Kundru Chai &mdash; Jharkhand Speciality</div><div class="m-note">Local signature tea</div></div>
+            <div class="m-right"><span class="m-price">&#8377;40</span><button class="add-pill" onclick="addDish('Kundru Chai (&#8377;40)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Green Tea</div><div class="m-note">Hot Tea</div></div>
+            <div class="m-right"><span class="m-price">&#8377;35</span><button class="add-pill" onclick="addDish('Green Tea (&#8377;35)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Mint Tea</div><div class="m-note">Hot Tea</div></div>
+            <div class="m-right"><span class="m-price">&#8377;35</span><button class="add-pill" onclick="addDish('Mint Tea (&#8377;35)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Lemon Tea</div><div class="m-note">Hot Tea</div></div>
+            <div class="m-right"><span class="m-price">&#8377;30</span><button class="add-pill" onclick="addDish('Lemon Tea (&#8377;30)')">+ Add</button></div>
+          </div>
+          <div class="m-card">
+            <div><div class="m-title">Packaged Water</div><div class="m-note">Sealed drinking water</div></div>
+            <div class="m-right"><span class="m-price">&#8377;20</span><button class="add-pill" onclick="addDish('Packaged Water (&#8377;20)')">+ Add</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRE-ORDER & TABLE REQUEST FORM -->
+  <section class="sec" id="order-form">
+    <div class="container">
+      <div class="form-card">
+        <div class="form-top">
+          <h2>Pre-Order or Table Request</h2>
+          <p>Send your selected items or hangout spot timing directly on WhatsApp</p>
+        </div>
+
+        <div class="err-msg" id="ordErr"></div>
+
+        <form onsubmit="submitSpotOrder(event)">
+          <div class="f-group">
+            <label for="oName">Your Name *</label>
+            <input id="oName" placeholder="Enter your name" required type="text">
+          </div>
+
+          <div class="f-group">
+            <label for="oPhone">Mobile / WhatsApp Number *</label>
+            <input id="oPhone" placeholder="10-digit mobile number" required type="tel">
+          </div>
+
+          <div class="f-group">
+            <label for="oMode">Order / Visit Type *</label>
+            <select id="oMode" required>
+              <option value="Takeaway Pre-Order">Takeaway Pre-Order</option>
+              <option value="Dine-In / Table Hangout">Dine-In / Table Hangout</option>
+              <option value="Group / Friends Meetup">Group / Friends Meetup</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label for="oItems">Selected Items / Time Note</label>
+            <input id="oItems" placeholder="Tap + Add on menu items or type your order" type="text">
+          </div>
+
+          <button class="sub-btn" type="submit">Send Order on WhatsApp &rarr;</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec" id="reviews">
+    <div class="container">
+      <div class="sec-head-center">
+        <span class="kicker">4.4 &#9733; Google Rating (418 Reviews)</span>
+        <h2 class="sec-h2">What Guests Say</h2>
+        <p class="sec-p">Highlights from visitors around Argora Chowk, Ranchi.</p>
+      </div>
+
+      <div class="rev-grid">
+        <div class="rev-card">
+          <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          <p class="rev-quote">&ldquo;Budget friendly, good food, good staff behavior.&rdquo;</p>
+        </div>
+        <div class="rev-card">
+          <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          <p class="rev-quote">&ldquo;Loved the place and location, delicious food items at very cheap price.&rdquo;</p>
+        </div>
+        <div class="rev-card">
+          <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          <p class="rev-quote">&ldquo;Ordered chicken egg noodles take away &middot; cozy vibe with friends and family.&rdquo;</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION & HOURS -->
+  <section class="sec" id="location">
+    <div class="container">
+      <div class="sec-head-center">
+        <span class="kicker">Visit The Spot</span>
+        <h2 class="sec-h2">Location &amp; Opening Hours</h2>
+      </div>
+
+      <div class="loc-card">
+        <span style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">Address</span>
+        <div class="loc-addr">The Spot, Mohan Marketing Complex, Ashok Nagar Rd, near Argora Chowk, Ashok Kunj, Harmu Housing Colony, Delatoli, Ranchi, Jharkhand</div>
+
+        <div class="hours-box">
+          <div><span>Sat, Sun, Mon, Wed, Thu, Fri</span><strong>7:30 AM &ndash; 11:00 PM</strong></div>
+          <div><span>Tuesday</span><strong>4:30 PM &ndash; 11:00 PM</strong></div>
+        </div>
+
+        <a class="btn btn-amber" href="https://maps.google.com/?q=The+Spot+Mohan+marketing+Complex+Ashok+Nagar+Rd+Argora+Chowk+Ranchi+Jharkhand" rel="noopener" style="width:100%;" target="_blank">&#128205; Open in Google Maps</a>
+
+        <div class="loc-btns">
+          <a class="btn btn-cream" href="tel:06204822589">&#9742; 062048 22589</a>
+          <a class="btn btn-wa" href="https://wa.me/916204822589">&#128172; WhatsApp</a>
+        </div>
+
+        <div class="map-frame">
+          <iframe allowfullscreen="" loading="lazy" src="https://maps.google.com/maps?q=The+Spot+Mohan+marketing+Complex+Ashok+Nagar+Rd+Argora+Chowk+Ranchi+Jharkhand&t=&z=15&ie=UTF8&iwloc=&output=embed" title="The Spot Cafe Argora Chowk Ranchi Map"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="container">
+      <strong>THE SPOT - CAFE</strong>
+      <p>Momos, Coffee, Maggi, Burgers, Shakes &amp; Relaxed Hangout Spot in Argora Chowk, Ranchi.</p>
+      <p style="margin-top:6px;color:#cbbba8;">062048 22589 &middot; &#8377;200&ndash;400 per person &middot; 4.4 &#9733; (418 Reviews)</p>
+    </div>
+  </footer>
+
+  <!-- STICKY BOTTOM BAR -->
+  <nav aria-label="Quick Actions" class="sticky-bar">
+    <a class="sb-item sb-call" href="tel:06204822589">&#9742; Call</a>
+    <a class="sb-item sb-wa" href="https://wa.me/916204822589">&#128172; WhatsApp</a>
+    <a class="sb-item sb-order" href="#order-form">&#9749; Order / Book</a>
+  </nav>
+
+  <script>
+    var cartItems = [];
+
+    function toggleDrawer(open){
+      var d=document.getElementById('drawerPanel');
+      var b=document.getElementById('drawerBg');
+      if(open){d.classList.add('open');b.classList.add('open');}
+      else{d.classList.remove('open');b.classList.remove('open');}
+    }
+
+    function filterCat(cat,btn){
+      var pills=document.querySelectorAll('.cat-btn');
+      pills.forEach(function(p){p.classList.remove('active');});
+      if(btn){btn.classList.add('active');}
+
+      var groups=document.querySelectorAll('.menu-cat-group');
+      groups.forEach(function(g){
+        if(cat==='all' || g.getAttribute('data-cat')===cat){
+          g.classList.remove('hidden-group');
+        } else {
+          g.classList.add('hidden-group');
+        }
+      });
+    }
+
+    function addDish(itemStr){
+      cartItems.push(itemStr);
+      var box=document.getElementById('oItems');
+      if(box){box.value=cartItems.join(', ');}
+      var sec=document.getElementById('order-form');
+      if(sec){sec.scrollIntoView({behavior:'smooth'});}
+    }
+
+    function submitSpotOrder(e){
+      e.preventDefault();
+      var name=document.getElementById('oName').value.trim();
+      var phone=document.getElementById('oPhone').value.trim();
+      var mode=document.getElementById('oMode').value;
+      var items=document.getElementById('oItems').value.trim();
+      var err=document.getElementById('ordErr');
+
+      if(!name || !phone){
+        err.textContent='Please enter your name and mobile number.';
+        err.classList.add('show');
+        return;
+      }
+      err.classList.remove('show');
+
+      var msg="Hello The Spot - Cafe (Argora Chowk, Ranchi),%0A*"+encodeURIComponent(mode)+"*%0A- Name: "+encodeURIComponent(name)+"%0A- Phone: "+encodeURIComponent(phone)+(items?"%0A- Order / Note: "+encodeURIComponent(items):"");
+      window.open("https://wa.me/916204822589?text="+msg,"_blank");
+    }
+  </script>
+</body>
+</html>
